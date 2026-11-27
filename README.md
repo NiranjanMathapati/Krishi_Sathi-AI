@@ -1,3 +1,12 @@
+---
+title: KrishiSathi AI
+emoji: 🌿
+colorFrom: green
+colorTo: yellow
+sdk: gradio
+app_file: spaces/app.py
+---
+
 # KrishiSathi AI 🌿
 
 **Smart Crop Care, Better Farming**
@@ -214,6 +223,17 @@ When the backend is running, visit: http://localhost:8000/docs
 Deployment is prepared but is not created automatically. The backend uses the root `Dockerfile` and `render.yaml`; the frontend uses the Vercel settings below and `frontend/vercel.json` for SPA routing.
 
 > **Hugging Face free-tier note:** the current FastAPI backend needs a Docker Space, and Hugging Face requires PRO for Docker Spaces, even on CPU Basic hardware. Free personal accounts can host Gradio ZeroGPU Spaces instead, which would require adapting this app. A Static Space cannot run this backend or read server secrets.
+
+### Free Hugging Face ZeroGPU demo
+
+An optional Gradio UI is provided at `spaces/app.py` for accounts eligible to host ZeroGPU Spaces. It reuses the classifier and recommendation engine while leaving the React/Vite and FastAPI applications intact.
+
+1. Create a Hugging Face Space with the **Gradio** SDK, choose **Private** visibility, and select **ZeroGPU** hardware. Free hosting eligibility requires an account in good standing, a verified email, and an account older than 30 days; check the current ZeroGPU requirements and limits before the judging session.
+2. Push this development branch to the Space repository. The Space reads its Gradio app metadata from this README and dependencies from the root `requirements.txt`.
+3. In **Settings → Variables and secrets**, add `GEMINI_API_KEY` as a **Secret**. Optionally set `GEMINI_MODEL`; the default is `gemini-3.5-flash-lite`.
+4. Invite each judge as a collaborator on the private Space. Judges need their own Hugging Face accounts to open it. Share the Space URL after their access is granted.
+
+This route hosts the Gradio UI on Hugging Face, so a separate Vercel frontend is not needed for the free judge demo. The existing Vercel deployment instructions below remain for the React frontend with a separate backend.
 
 ### Backend — Render
 

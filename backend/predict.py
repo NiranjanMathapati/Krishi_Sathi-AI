@@ -39,6 +39,8 @@ def load_model() -> None:
     global _pipeline, _model_id, _model_load_error
 
     model_id = os.getenv("MODEL_ID", "neghani/plantvillage-resnet18")
+    if _pipeline is not None and _model_id == model_id:
+        return
     _model_id = model_id
 
     try:
